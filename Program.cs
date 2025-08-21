@@ -1,4 +1,6 @@
 ﻿using System;
+using System.IO.Compression;
+using System.Runtime.Intrinsics.Arm;
 using Aula03Colecoes.Models;
 using  Aula03Colecoes.Models.Enuns;
 
@@ -15,8 +17,77 @@ namespace Aula03Colecoes
         static void Main(string[] args)
         {
             CriarLista();
+            ObterPorIdDigitado();
+            ObterPorSalario();
+
+        }
+
+        public static void ObterPorId()
+        {
+            lista = lista.FindAll(x => x.Id == 2); //"=>" apelido para o return
             Exibirista();
         }
+
+
+        public static void ObterPorIdDigitado()
+        {
+            Console.WriteLine("Digite o id");
+            int id = int.Parse(Console.ReadLine());
+            Funcionario fBusca = lista.Find( x => x.Id == id);
+
+            if(fBusca == null)
+                Console.WriteLine("Não encontrado");
+            else
+                Console.WriteLine($"Funcionário encontrado: {fBusca.Nome}");
+
+        }
+
+        public static void ObterPorSalario()
+        {
+            Console.WriteLine("Digite o valor mínimo");
+            decimal salario = decimal.Parse(Console.ReadLine());
+            lista = lista.FindAll(x => x.Salario >= salario);
+            Exibirista();
+        }
+
+
+        public static void AdicionarFuncionario()
+        {
+            Funcionario f = new Funcionario();
+            Console.WriteLine("Digite o nome: ");
+            f.Nome = Console.ReadLine();
+
+            Console.WriteLine("Digite o salario:");
+            f.Salario = decimal.Parse(Console.ReadLine());
+
+            Console.WriteLine(" Digite a data de admissão: ");
+            f.DataAdmissao = DateTime.Parse(Console.ReadLine());
+
+            if (String.IsNullOrEmpty (f.Nome)) 
+            {
+               Console.WriteLine(" O nome deve ser preenchido");
+               return;
+
+            }
+            else if (f.Salario == 0)
+            {
+                Console.WriteLine("Valor do salario não pode ser 0 ");
+                return;
+            }
+            else
+            {
+                lista.Add(f);
+                Exibirista();
+            }
+
+
+
+
+        }
+
+
+
+
 
         public static void Exibirista()
         {
